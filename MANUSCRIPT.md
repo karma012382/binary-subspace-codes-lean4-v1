@@ -1,10 +1,10 @@
 # Twenty-four upper bounds for binary constant-dimension codes
 
-KΛRMA Research · v1.0.0
+KΛRMA Research · v1.0.1
 
 A binary constant-dimension code consists of distinct $k$-dimensional subspaces of $\mathbb F_2^n$. Its minimum distance is at least $d$ if each pair of distinct words $U,V$ satisfies $2k-2\dim(U\cap V)\ge d$. Write $A_2(n,d;k)$ for the maximum cardinality. We give a proof of each upper bound $B$ below. No group law on the code is assumed.
 
-The first row lowers the upper bound of $4977$ in Table 7.1 of [Ku] to $4974$. Its proof combines a count of uncovered lines with a cubic character moment. Six other starting rows use a conditional second moment. Point sections propagate these seven estimates to seventeen more rows. Together these reduce 24 upper bounds relative to Table 7.1 of [Ku] (arXiv:2112.11766v4, posted 21 December 2026, checked 26 December 2026); attainability of these upper bounds remains open.
+The first row lowers the upper bound of $4977$ in Table 7.1 of [Ku] to $4974$. Its proof combines a count of uncovered lines with a cubic character moment. Six other starting rows use a conditional second moment. Point sections propagate these seven estimates to seventeen more rows. Together these lower 24 upper bounds in Table 7.1 of [Ku] (arXiv:2112.11766v4, posted 21 December 2026, checked 26 December 2026). Whether the new bounds are attained is open.
 
 Table 1. Each row asserts $A_2(n,d;k)\le B$. Here $a$ bounds the number of words through a point and $D$ is the total deficit at size $B+1$. C and M denote the cubic and conditional arguments. S and L denote point counting and the divisible length test.
 
@@ -71,9 +71,9 @@ For L start with $r=2^{k-1}$. Every character sum is congruent to $D$ modulo $2r
 
 For example $D=45,r=16$ forces $H=13$. The next mass must be $5$ modulo $8$ and below $13/2$, hence $5$. It must then drop to $1$ modulo $4$ and below $5/2$, hence $1$. No nonnegative integer below $1/2$ is odd. The verifier enumerates every admissible mass at each step. The formal derivation uses recursive lower bounds in the required residue classes.
 
-## Proof status
+## Formal verification
 
-The Boolean cube supplies points, addition and characters. Adjoining zero to a closed indicator of weight $v_k$ gives a subspace of dimension $k$. Counting common nonzero points gives precisely the distance test. Each conclusion quantifies over lists satisfying that test. The source proofs had empty axiom lists. We rebuilt all four modules twice in dependency order with Lean 4.35.0. All 24 theorems had empty axiom lists. Both builds passed leanchecker, and independent verification is complete. The integer replay checks the finite contradictions and their links to the statements.
+The Boolean cube supplies points, addition and characters. Adjoining zero to a closed indicator of weight $v_k$ gives a subspace of dimension $k$. Counting common nonzero points gives precisely the distance test. Each conclusion quantifies over lists satisfying that test. All 24 theorems are proved in Lean 4.35.0 with empty axiom lists. The four modules were built twice in dependency order, and both builds passed leanchecker. The integer replay independently checks the finite contradictions and their links to the statements.
 
 ## References
 
