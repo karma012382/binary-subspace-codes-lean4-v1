@@ -8,13 +8,13 @@
 \setlength{\emergencystretch}{1em}
 \begin{document}
 {\color{ink}\sffamily\bfseries\LARGE\raggedright Twenty-four upper bounds\\for binary constant-dimension codes\par}
-\textsf{K$\Lambda$RMA Research \enspace v1.0.1}\hfill\textsf{Mathematical notes}\par\vspace{4pt}
+\textsf{K$\Lambda$RMA Research \enspace v1.0.2}\hfill\textsf{Mathematical notes}\par\vspace{4pt}
 {\color{ink}\hrule}\vspace{6pt}
 
 
-A binary constant-dimension code consists of distinct $k$-dimensional subspaces of $\mathbb F_2^n$. Its minimum distance is at least $d$ if each pair of distinct words $U,V$ satisfies $2k-2\dim(U\cap V)\ge d$. Write $A_2(n,d;k)$ for the maximum cardinality. We give a proof of each upper bound $B$ below. No group law on the code is assumed.
+A binary constant-dimension code consists of distinct $k$-dimensional subspaces of $\mathbb F_2^n$. Its minimum distance is at least $d$ if each pair of distinct words $U,V$ satisfies $2k-2\dim(U\cap V)\ge d$. Write $A_2(n,d;k)$ for the maximum cardinality. We give a proof of each upper bound $B$ below. Each bound holds for every code with these parameters, whether or not the code carries a group structure.
 
-The first row lowers the upper bound of $4977$ in Table 7.1 of [Ku] to $4974$. Its proof combines a count of uncovered lines with a cubic character moment. Six other starting rows use a conditional second moment. Point sections propagate these seven estimates to seventeen more rows. Together these lower 24 upper bounds in Table 7.1 of [Ku] (arXiv:2112.11766v4, posted 21 December 2026, checked 26 December 2026). Whether the new bounds are attained is open.
+The first row lowers the upper bound of $4977$ in Table 7.1 of [Ku] to $4974$. Its proof combines a count of uncovered lines with a cubic character moment. Six other starting rows use a conditional second moment. The seven starting rows go below the improved Johnson bound of Kiermaier and Kurz ([KK], Theorem 4.45 in [Ku]), which gives the entries of [Ku] in these cells. Applying the same bound to the new values through point sections lowers seventeen more rows. Together these lower 24 upper bounds in Table 7.1 of [Ku] (arXiv:2112.11766v4, posted 21 December 2026, checked 26 December 2026). Whether the new bounds are attained is open.
 
 \begin{center}
 \small
@@ -88,13 +88,13 @@ In every M row the right side is negative for each integer $1\le m\le\lfloor D/v
 
 \section*{\color{ink}\sffamily Divisible length test}
 
-For L start with $r=2^{k-1}$. Every character sum is congruent to $D$ modulo $2r$. When $D>0$, some character has negative sum since the average is zero and the trivial sum is positive. Restrict to its positive half. The new mass $H=(D+F)/2$ is nonnegative, strictly below $D/2$ and congruent to $D$ modulo $r$. The restricted sums are half the sum of two character sums, so the divisor $r$ halves. This is the descent behind the length test, related to [KK].
+For L start with $r=2^{k-1}$. Every character sum is congruent to $D$ modulo $2r$. When $D>0$, some character has negative sum since the average is zero and the trivial sum is positive. Restrict to its positive half. The new mass $H=(D+F)/2$ is nonnegative, strictly below $D/2$ and congruent to $D$ modulo $r$. The restricted sums are half the sum of two character sums, so the divisor $r$ halves. This is the descent behind the length test, the divisibility argument of [KK].
 
 For example $D=45,r=16$ forces $H=13$. The next mass must be $5$ modulo $8$ and below $13/2$, hence $5$. It must then drop to $1$ modulo $4$ and below $5/2$, hence $1$. No nonnegative integer below $1/2$ is odd. The verifier enumerates every admissible mass at each step. The formal derivation uses recursive lower bounds in the required residue classes.
 
 \section*{\color{ink}\sffamily Formal verification}
 
-The Boolean cube supplies points, addition and characters. Adjoining zero to a closed indicator of weight $v_k$ gives a subspace of dimension $k$. Counting common nonzero points gives precisely the distance test. Each conclusion quantifies over lists satisfying that test. All 24 theorems are proved in Lean 4.35.0 with empty axiom lists. The four modules were built twice in dependency order, and both builds passed leanchecker. The integer replay independently checks the finite contradictions and their links to the statements.
+The Boolean cube supplies points, addition and characters. Adjoining zero to a closed indicator of weight $v_k$ gives a subspace of dimension $k$. Counting common nonzero points gives precisely the distance test. Each conclusion quantifies over lists satisfying that test. All 24 theorems are proved in Lean 4.35.0 with empty axiom lists. The four modules were built twice in dependency order, and both builds passed leanchecker. nanoda accepted an export of the theorems with their dependencies, 1,828 declarations in total, with no axioms permitted. The integer replay independently checks the finite contradictions and their links to the statements.
 
 \subsection*{\color{ink}\sffamily References}\small
 
