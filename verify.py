@@ -64,7 +64,7 @@ def replay(flip):
         if isinstance(node, (ast.Div,ast.Constant)) and (isinstance(node,ast.Div) or isinstance(node.value,(float,complex))):
             # Paths also support the division operator. Use joinpath throughout.
             check(False, 'nonintegral operation')
-    files = ['README.md','LICENSE','MANUSCRIPT.md','MANUSCRIPT.tex','SUMMARY_KO.md',
+    files = ['README.md','LICENSE','MANUSCRIPT.md','MANUSCRIPT.tex',
              'verify.py','bounds.tsv','lean-toolchain'] + ['SubspaceBounds/'+m+'.lean' for m in modules]
     manifest = root.joinpath('SHA256SUMS.txt').read_text('utf8')
     check(manifest == ''.join(hashlib.sha256(root.joinpath(p).read_bytes()).hexdigest()+'  '+p+'\n'
