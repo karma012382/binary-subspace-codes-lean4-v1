@@ -45,3 +45,7 @@ Check all compiler diagnostics and require exactly 24 final axiom reports, one p
 | Binary | Boolean cube, nonzero point indicators, pairwise distance, sections, moments and final theorems |
 
 The entry point `BinaryBound` states each bound directly in Boolean coordinates. For typesetting, run `pdflatex -no-shell-escape MANUSCRIPT.tex` twice with the standard AMS, booktabs, xcolor and geometry packages available.
+
+## Contact
+
+If you build on these results, please cite this release and let us know: https://thebenchmarque.com/karma-research#krForm
