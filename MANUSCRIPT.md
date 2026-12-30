@@ -1,6 +1,6 @@
 # Twenty-four upper bounds for binary constant-dimension codes
 
-KΛRMA Research · v1.0.2
+KΛRMA Research · v1.0.3
 
 A binary constant-dimension code consists of distinct $k$-dimensional subspaces of $\mathbb F_2^n$. Its minimum distance is at least $d$ if each pair of distinct words $U,V$ satisfies $2k-2\dim(U\cap V)\ge d$. Write $A_2(n,d;k)$ for the maximum cardinality. We give a proof of each upper bound $B$ below. Each bound holds for every code with these parameters, whether or not the code carries a group structure.
 
@@ -73,7 +73,7 @@ For example $D=45,r=16$ forces $H=13$. The next mass must be $5$ modulo $8$ and 
 
 ## Formal verification
 
-The Boolean cube supplies points, addition and characters. Adjoining zero to a closed indicator of weight $v_k$ gives a subspace of dimension $k$. Counting common nonzero points gives precisely the distance test. Each conclusion quantifies over lists satisfying that test. All 24 theorems are proved in Lean 4.35.0 with empty axiom lists. The four modules were built twice in dependency order, and both builds passed leanchecker. nanoda accepted an export of the theorems with their dependencies, 1,828 declarations in total, with no axioms permitted. The integer replay independently checks the finite contradictions and their links to the statements.
+The Boolean cube supplies points, addition and characters. Adjoining zero to a closed indicator of weight $v_k$ gives a subspace of dimension $k$. Counting common nonzero points gives precisely the distance test. Each conclusion quantifies over lists satisfying that test. All 24 theorems are proved in Lean 4.35.0 with empty axiom lists. The four modules pass leanchecker, and nanoda accepts an export of the theorems with their dependencies, 1,828 declarations in total, with no axioms permitted. The integer replay separately checks the finite contradictions and their links to the statements.
 
 ## References
 

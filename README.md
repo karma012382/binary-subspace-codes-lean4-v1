@@ -1,10 +1,10 @@
 # Binary subspace bounds in Lean 4
 
-KΛRMA Research · Release v1.0.2 · MIT License
+KΛRMA Research · Release v1.0.3 · MIT License
 
 This package proves 24 upper bounds for binary constant-dimension codes, listed in `bounds.tsv`. For example, every list of distinct four-dimensional subspaces of the ten-dimensional binary vector space with minimum subspace distance six has at most 4974 entries. The bounds lower 24 entries of Table 7.1 in S. Kurz, arXiv:2112.11766v4 (posted 21 December 2026, checked 26 December 2026). Seven starting rows go below the improved Johnson bound of Kiermaier and Kurz, and seventeen more follow by applying the same bound to the new values. All 24 theorems are proved in Lean 4.35.0 with empty axiom lists.
 
-`MANUSCRIPT.md` gives the argument, and `MANUSCRIPT.pdf` is its typeset version.
+`MANUSCRIPT.md` gives the argument and `MANUSCRIPT.pdf` is its typeset version.
 
 ## Reproduce the finite checks
 
@@ -18,7 +18,7 @@ python -I -B -X utf8 verify.py --force-fail
 Expect exit codes 0 and 1 respectively. The second command changes the first mass test in memory. The program checks the file digests, declaration and import patterns, table links, integer combinations and section recursion. `SHA256SUMS.txt` lists the source and data files. The SHA-256 of `MANUSCRIPT.pdf` is
 
 ```text
-c5e3a20348cb52c470f58cb57f1213cac621ab0769f643c1c687bfb7f0dff6f9
+b62283d024e61504ed3e0194136c8bac3f91a8a158fc8f594bda4eb9d220abfd
 ```
 
 ## Check the proofs
